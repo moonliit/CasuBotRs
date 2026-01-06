@@ -1,0 +1,27 @@
+services:
+  bot-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    image: casu-bot-rs:dev
+    volumes:
+      - .:/app
+      - cargo-cache:/usr/local/cargo
+      - rustup-cache:/usr/local/rustup
+      - ~/.config/nvim:/root/.config/nvim
+      - ~/.local/share/nvim:/root/.local/share/nvim
+    tty: true
+    stdin_open: true
+    working_dir: /app
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: casu-bot-rs:latest
+
+volumes:
+  cargo-cache:
+  rustup-cache:

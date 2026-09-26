@@ -1,21 +1,12 @@
-use std::env;
+use std::{env, vec};
 
 use dotenv::dotenv;
-use poise::{
-    framework,
-    serenity_prelude as serenity,
-};
+use poise::{framework, serenity_prelude as serenity};
 
 mod commands;
 mod data;
 
-use data::{
-    Context,
-    Data,
-    Error,
-    HttpClient,
-    HttpKey,
-};
+use data::{BotResult, Context, Data, Error, HttpClient, HttpKey};
 use songbird::SerenityInit;
 
 #[tokio::main]
@@ -33,6 +24,7 @@ async fn main() {
 
     // Set gateway intents, which decides what events the bot will be notified about
     let intents = serenity::GatewayIntents::all()
+        | serenity::GatewayIntents::GUILD_VOICE_STATES
         | serenity::GatewayIntents::GUILD_MESSAGES
         | serenity::GatewayIntents::DIRECT_MESSAGES
         | serenity::GatewayIntents::MESSAGE_CONTENT;
